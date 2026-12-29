@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160812">
+<title>ÇARK-I ŞEHVET</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+
+:root {
+ --bg:#120710;--panel:#24101d;--pink:#ff5b9c;
+ --gold:#e9c18a;--muted:#c5a6b5;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;color:white;
+ font-family:Montserrat,sans-serif;
+ background:radial-gradient(ellipse at 50% 0%,#59243f 0%,transparent 48%),var(--bg);
+}
+header{text-align:center;padding:34px 15px 10px}
+.logo{font-size:10px;letter-spacing:5px;color:var(--gold)}
+h1{
+ font:700 clamp(38px,10vw,58px) "Cormorant Garamond",serif;
+ letter-spacing:3px;margin:10px 0 0;
+ background:linear-gradient(90deg,#fff0d9,#ff72aa,#e9c18a);
+ -webkit-background-clip:text;color:transparent;
+}
+.subtitle{font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:5px}
+main{max-width:500px;margin:auto;padding:15px 18px 40px}
+.notice{
+ text-align:center;border:1px solid #66344d;color:#e4b7ca;
+ border-radius:30px;padding:9px;font-size:10px;
+ letter-spacing:1px;margin:15px auto 24px;width:max-content;max-width:100%;
+}
+.category-title{text-align:center;color:var(--gold);font-size:10px;letter-spacing:3px;margin-bottom:12px}
+.categories{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.cat{
+ border:1px solid #63334d;background:#25101d;color:#d9b7c8;
+ padding:10px 13px;border-radius:30px;font-size:10px;cursor:pointer;
+}
+.cat.active{background:#78334f;border-color:#ff83b1;color:white;box-shadow:0 0 14px #ff5b9c45}
+.wheel-wrap{position:relative;width:min(84vw,360px);margin:0 auto 24px}
+.pointer{
+ position:absolute;z-index:3;left:50%;top:-8px;transform:translateX(-50%);
+ width:0;height:0;border-left:17px solid transparent;
+ border-right:17px solid transparent;border-top:31px solid var(--gold);
+ filter:drop-shadow(0 0 7px #ff5b9c);
+}
+canvas{width:100%;height:auto;display:block;filter:drop-shadow(0 0 20px #ff5b9c45)}
+.center{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:68px;height:68px;border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle,#61233f,#180a13);
+ border:2px solid var(--gold);color:var(--gold);
+ font:700 19px "Cormorant Garamond",serif;pointer-events:none;
+ box-shadow:0 0 20px #ff5b9c55;
+}
+.spin{
+ width:100%;padding:18px;border:0;border-radius:15px;
+ background:linear-gradient(100deg,#e9c18a,#ff78aa,#e9c18a);
+ color:#260d19;font-weight:700;letter-spacing:3px;font-size:14px;
+ cursor:pointer;box-shadow:0 7px 28px #ff5b9c35;
+}
+.spin:disabled{opacity:.6}
+.result{
+ display:none;text-align:center;margin:20px 0;padding:22px 12px;
+ border:1px solid #a94e73;border-radius:17px;
+ background:linear-gradient(145deg,#3c172c,#1d0c17);
+}
+.result small{color:var(--gold);letter-spacing:3px}
+.result h2{font:700 35px "Cormorant Garamond",serif;color:#ff9cbd;margin:10px}
+.result p{font-size:11px;color:#d9bdcb}
+.panel{
+ margin-top:25px;padding:20px;border-radius:18px;
+ background:linear-gradient(145deg,#2b1422,#1b0b15);
+ border:1px solid #63334d;
+}
+.panel h3{font:600 23px "Cormorant Garamond",serif;color:var(--gold);margin:0 0 8px}
+.panel p{font-size:11px;color:var(--muted);line-height:1.6}
+.add-row{display:flex;gap:8px;margin-top:13px}
+.add-row input{
+ flex:1;min-width:0;background:#120710;border:1px solid #71405a;
+ border-radius:10px;padding:12px;color:white;outline:none;
+}
+.add-row button{
+ border:0;border-radius:10px;padding:0 16px;
+ background:#9a4265;color:white;font-weight:700;cursor:pointer;
+}
+.option-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.option{
+ font-size:10px;background:#3b1b2e;border:1px solid #77405b;
+ padding:7px 10px;border-radius:20px;color:#f3d7e3;
+}
+.option button{border:0;background:none;color:#ff8eb7;margin-left:5px;cursor:pointer}
+footer{text-align:center;color:#876777;font-size:9px;letter-spacing:2px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">AN UNFORGETTABLE EXPERIENCE</div>
+ <h1>ÇARK-I ŞEHVET</h1>
+ <div class="subtitle">İKİ KİŞİLİK • EĞLENCELİ • SINIRSIZ HAYAL GÜCÜ</div>
+</header>
+
+<main>
+ <div class="notice">18+ • YALNIZCA YETİŞKİNLER İÇİNDİR</div>
+
+ <div class="category-title">GECENİN MODUNU SEÇ</div>
+ <div class="categories">
+  <button class="cat active" data-cat="romantik">♡ Romantik</button>
+  <button class="cat" data-cat="tutkulu">✦ Tutkulu</button>
+  <button class="cat" data-cat="cesur">🔥 Cesur</button>
+  <button class="cat" data-cat="surpriz">❖ Sürpriz</button>
+ </div>
+
+ <div class="wheel-wrap">
+  <div class="pointer"></div>
+  <canvas id="wheel" width="700" height="700"></canvas>
+  <div class="center">AŞK</div>
+ </div>
+
+ <button class="spin" id="spin">ÇARKI ÇEVİR ✦</button>
+
+ <div class="result" id="result">
+  <small>BU GECENİN SEÇİMİ</small>
+  <h2 id="resultName"></h2>
+  <p>Karar sizin. Önemli olan birlikte keyif almak. ♡</p>
+ </div>
+
+ <section class="panel">
+  <h3>Kendi dokunuşunu ekle</h3>
+  <p>Çarka kendi seçeneklerinizi ekleyin. Her iki tarafın da onayı ve rahatlığı önceliklidir.</p>
+  <div class="add-row">
+   <input id="customInput" maxlength="35" placeholder="Yeni seçenek yaz...">
+   <button id="addButton">EKLE +</button>
+  </div>
+  <div class="option-list" id="optionList"></div>
+ </section>
+</main>
+
+<footer>ÇARK-I ŞEHVET · HER ŞEY KARŞILIKLI RIZA İLE</footer>
+
+<script>
+const sets={
+ romantik:["Göz Göze","Romantik Dans","Tatlı Bir Masaj","İltifat Zamanı","Birbirine Sarıl","Yavaş Bir Öpücük","Güzel Bir Anı","Aşk Dolu Sohbet"],
+ tutkulu:["Uzun Bir Öpücük","Romantik Masaj","Mum Işığında Dans","Yakınlaşma Zamanı","Bir Sürpriz Hazırla","Fısıltıyla Konuş","Birbirini Şımart","Özel Bir An"],
+ cesur:["Cesur Bir İtiraf","Rol Değişimi","Yeni Bir Fantezi Konuş","Gözleri Kapat","Sürpriz Bir Dokunuş","İsteklerini Anlat","Kuralları Birlikte Belirle","Hayal Gücünü Kullan"],
+ surpriz:["Yazı Tura","Bir Dilek Tut","Sıradaki Şarkıyı Seç","Birbirine Soru Sor","Mini Bir Yarışma","Sürpriz Öpücük","Bir Anı Canlandır","Seçimi Partnerine Bırak"]
+};
+
+let category="romantik";
+let options=[...sets[category]];
+let angle=0;
+let spinning=false;
+const canvas=document.getElementById("wheel");
+const ctx=canvas.getContext("2d");
+const colors=["#702c4c","#421a35","#9a4566","#54203f","#833b5d","#35152c","#a65370","#4d1e39"];
+
+function drawWheel(){
+ const n=options.length;
+ const arc=Math.PI*2/n;
+ ctx.clearRect(0,0,700,700);
+ for(let i=0;i<n;i++){
+  const start=angle+i*arc-Math.PI/2;
+  const end=start+arc;
+  ctx.beginPath();ctx.moveTo(350,350);
+  ctx.arc(350,350,330,start,end);ctx.closePath();
+  ctx.fillStyle=colors[i%colors.length];ctx.fill();
+  ctx.strokeStyle="#e9c18a";ctx.lineWidth=3;ctx.stroke();
+  ctx.save();ctx.translate(350,350);ctx.rotate(start+arc/2);
+  ctx.textAlign="right";ctx.fillStyle="#fff4e9";
+  ctx.font="bold 22px Montserrat";
+  let label=options[i];
+  if(label.length>19)label=label.slice(0,18)+"…";
+  ctx.fillText(label,290,8);
+  ctx.restore();
+ }
+ ctx.beginPath();ctx.arc(350,350,330,0,Math.PI*2);
+ ctx.strokeStyle="#e9c18a";ctx.lineWidth=9;ctx.stroke();
+}
+
+function updateList(){
+ const list=document.getElementById("optionList");
+ list.innerHTML="";
+ options.forEach((item,i)=>{
+  const el=document.createElement("span");
+  el.className="option";
+  el.textContent=item;
+  const del=document.createElement("button");
+  del.textContent="×";
+  del.title="Seçeneği sil";
+  del.onclick=()=>{
+   if(options.length<=2){alert("Çarkta en az iki seçenek olmalı.");return;}
+   options.splice(i,1);drawWheel();updateList();
+  };
+  el.appendChild(del);list.appendChild(el);
+ });
+}
+
+document.querySelectorAll(".cat").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  if(spinning)return;
+  document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  category=btn.dataset.cat;
+  options=[...sets[category]];
+  document.getElementById("result").style.display="none";
+  drawWheel();updateList();
+ });
+});
+
+document.getElementById("addButton").onclick=()=>{
+ const input=document.getElementById("customInput");
+ const value=input.value.trim();
+ if(!value)return;
+ if(options.length>=16){alert("En fazla 16 seçenek ekleyebilirsin.");return;}
+ options.push(value);input.value="";
+ drawWheel();updateList();
+};
+document.getElementById("customInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")document.getElementById("addButton").click();
+});
+
+document.getElementById("spin").onclick=()=>{
+ if(spinning||options.length<2)return;
+ spinning=true;
+ const button=document.getElementById("spin");
+ button.disabled=true;
+ document.getElementById("result").style.display="none";
+ const duration=4800;
+ const start=performance.now();
+ const initial=angle;
+ const extra=Math.PI*2*(6+Math.random()*5)+Math.random()*Math.PI*2;
+ function animate(now){
+  const t=Math.min((now-start)/duration,1);
+  const ease=1-Math.pow(1-t,4);
+  angle=initial+extra*ease;
+  drawWheel();
+  if(t<1){requestAnimationFrame(animate);}
+  else{
+   const arc=Math.PI*2/options.length;
+   const pointerAngle=((Math.PI*2-(angle%(Math.PI*2)))%(Math.PI*2));
+   const index=Math.floor(pointerAngle/arc)%options.length;
+   document.getElementById("resultName").textContent=options[index];
+   document.getElementById("result").style.display="block";
+   spinning=false;button.disabled=false;
+   if(navigator.vibrate)navigator.vibrate([100,50,100]);
+  }
+ }
+ requestAnimationFrame(animate);
+};
+
+drawWheel();updateList();
+</script>
+</body>
+</html>
