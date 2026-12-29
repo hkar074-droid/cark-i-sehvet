@@ -1,258 +1,185 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#160812">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#140812">
 <title>ÇARK-I ŞEHVET</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap');
-
-:root {
- --bg:#120710;--panel:#24101d;--pink:#ff5b9c;
- --gold:#e9c18a;--muted:#c5a6b5;
-}
 *{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;color:white;
- font-family:Montserrat,sans-serif;
- background:radial-gradient(ellipse at 50% 0%,#59243f 0%,transparent 48%),var(--bg);
-}
-header{text-align:center;padding:34px 15px 10px}
-.logo{font-size:10px;letter-spacing:5px;color:var(--gold)}
-h1{
- font:700 clamp(38px,10vw,58px) "Cormorant Garamond",serif;
- letter-spacing:3px;margin:10px 0 0;
- background:linear-gradient(90deg,#fff0d9,#ff72aa,#e9c18a);
- -webkit-background-clip:text;color:transparent;
-}
-.subtitle{font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:5px}
-main{max-width:500px;margin:auto;padding:15px 18px 40px}
-.notice{
- text-align:center;border:1px solid #66344d;color:#e4b7ca;
- border-radius:30px;padding:9px;font-size:10px;
- letter-spacing:1px;margin:15px auto 24px;width:max-content;max-width:100%;
-}
-.category-title{text-align:center;color:var(--gold);font-size:10px;letter-spacing:3px;margin-bottom:12px}
-.categories{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
-.cat{
- border:1px solid #63334d;background:#25101d;color:#d9b7c8;
- padding:10px 13px;border-radius:30px;font-size:10px;cursor:pointer;
-}
-.cat.active{background:#78334f;border-color:#ff83b1;color:white;box-shadow:0 0 14px #ff5b9c45}
-.wheel-wrap{position:relative;width:min(84vw,360px);margin:0 auto 24px}
-.pointer{
- position:absolute;z-index:3;left:50%;top:-8px;transform:translateX(-50%);
- width:0;height:0;border-left:17px solid transparent;
- border-right:17px solid transparent;border-top:31px solid var(--gold);
- filter:drop-shadow(0 0 7px #ff5b9c);
-}
-canvas{width:100%;height:auto;display:block;filter:drop-shadow(0 0 20px #ff5b9c45)}
-.center{
- position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
- width:68px;height:68px;border-radius:50%;display:grid;place-items:center;
- background:radial-gradient(circle,#61233f,#180a13);
- border:2px solid var(--gold);color:var(--gold);
- font:700 19px "Cormorant Garamond",serif;pointer-events:none;
- box-shadow:0 0 20px #ff5b9c55;
-}
-.spin{
- width:100%;padding:18px;border:0;border-radius:15px;
- background:linear-gradient(100deg,#e9c18a,#ff78aa,#e9c18a);
- color:#260d19;font-weight:700;letter-spacing:3px;font-size:14px;
- cursor:pointer;box-shadow:0 7px 28px #ff5b9c35;
-}
-.spin:disabled{opacity:.6}
-.result{
- display:none;text-align:center;margin:20px 0;padding:22px 12px;
- border:1px solid #a94e73;border-radius:17px;
- background:linear-gradient(145deg,#3c172c,#1d0c17);
-}
-.result small{color:var(--gold);letter-spacing:3px}
-.result h2{font:700 35px "Cormorant Garamond",serif;color:#ff9cbd;margin:10px}
-.result p{font-size:11px;color:#d9bdcb}
-.panel{
- margin-top:25px;padding:20px;border-radius:18px;
- background:linear-gradient(145deg,#2b1422,#1b0b15);
- border:1px solid #63334d;
-}
-.panel h3{font:600 23px "Cormorant Garamond",serif;color:var(--gold);margin:0 0 8px}
-.panel p{font-size:11px;color:var(--muted);line-height:1.6}
-.add-row{display:flex;gap:8px;margin-top:13px}
-.add-row input{
- flex:1;min-width:0;background:#120710;border:1px solid #71405a;
- border-radius:10px;padding:12px;color:white;outline:none;
-}
-.add-row button{
- border:0;border-radius:10px;padding:0 16px;
- background:#9a4265;color:white;font-weight:700;cursor:pointer;
-}
-.option-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.option{
- font-size:10px;background:#3b1b2e;border:1px solid #77405b;
- padding:7px 10px;border-radius:20px;color:#f3d7e3;
-}
-.option button{border:0;background:none;color:#ff8eb7;margin-left:5px;cursor:pointer}
-footer{text-align:center;color:#876777;font-size:9px;letter-spacing:2px;padding:25px}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#672642,transparent 48%),#140812;color:white;font-family:Montserrat,sans-serif}
+header{text-align:center;padding:30px 12px}
+.logo{font-size:10px;letter-spacing:5px;color:#e8c18b}
+h1{font:700 clamp(38px,10vw,58px) "Cormorant Garamond",serif;letter-spacing:3px;margin:10px 0;background:linear-gradient(90deg,#fff0dc,#ff72a8,#e8c18b);background-clip:text;color:transparent}
+.sub{font-size:10px;letter-spacing:2px;color:#c5a6b5}
+main{max-width:540px;margin:auto;padding:12px 16px 40px}
+.notice{text-align:center;border:1px solid #75405a;border-radius:30px;padding:10px;color:#e9bfd0;font-size:10px;margin:10px auto 25px;width:max-content;max-width:100%}
+h2{font:600 27px "Cormorant Garamond",serif;color:#e8c18b}
+.categories,.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.cat,.filter{border:1px solid #71405a;background:#25101e;color:#e8c5d4;padding:10px 13px;border-radius:25px;font-size:10px}
+.active{background:#873c60!important;color:white!important}
+.wheel-wrap{position:relative;width:min(82vw,330px);margin:25px auto}
+.wheel{width:100%;aspect-ratio:1;border-radius:50%;border:7px solid #e8c18b;background:conic-gradient(#78314f 0 25%,#3b1930 25% 50%,#a34b6c 50% 75%,#4c2039 75%);box-shadow:0 0 25px #ff659e55;transition:transform 4s cubic-bezier(.12,.72,.12,1)}
+.pointer{position:absolute;z-index:2;left:50%;top:-9px;transform:translateX(-50%);border-left:15px solid transparent;border-right:15px solid transparent;border-top:29px solid #e8c18b}
+.wheel:after{content:"♡";position:absolute;inset:42%;display:grid;place-items:center;border-radius:50%;background:#200d19;border:2px solid #e8c18b;color:#e8c18b;font-size:28px}
+button{cursor:pointer}
+.spin{width:100%;padding:17px;border:0;border-radius:14px;background:linear-gradient(90deg,#e8c18b,#ff76a9,#e8c18b);font-weight:700;letter-spacing:2px;color:#270d19;font-size:13px}
+.result{display:none;text-align:center;background:#351629;border:1px solid #a34b6c;border-radius:15px;padding:17px;margin-top:15px}
+.result strong{display:block;font:700 29px "Cormorant Garamond",serif;color:#ff9fc1;margin:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{overflow:hidden;border:1px solid #63334d;border-radius:16px;background:linear-gradient(145deg,#301426,#1d0c17)}
+.art{height:130px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 90%,#a43e68,#38152b 60%,#1b0b15)}
+.art:before,.art:after{content:"";position:absolute;border-radius:50%;width:75px;height:75px;top:24px;background:linear-gradient(140deg,#f5c4bd,#8f365b);box-shadow:0 0 25px #ff659e55}
+.art:before{left:calc(50% - 66px)}
+.art:after{left:calc(50% + 2px);background:linear-gradient(140deg,#e7b878,#71304f)}
+.figure{position:absolute;width:85px;height:95px;top:70px;border-radius:45% 45% 12% 12%;background:linear-gradient(120deg,#f0b1b7,#702641);z-index:1}
+.figure.one{left:calc(50% - 75px);transform:rotate(-12deg)}
+.figure.two{left:calc(50% - 8px);transform:rotate(12deg);background:linear-gradient(120deg,#e6b67c,#60203f)}
+.card-body{padding:12px}
+.card h3{font:600 21px "Cormorant Garamond",serif;margin:0 0 5px;color:#ffd9e7}
+.card p{font-size:10px;line-height:1.5;color:#c9aaba;min-height:43px;margin:0 0 10px}
+.card-actions{display:flex;justify-content:space-between;gap:5px}
+.detail,.heart{border:1px solid #75405a;background:#813756;color:white;border-radius:9px;padding:8px 10px;font-size:10px}
+.heart{font-size:15px;background:transparent;color:#ff8bb5}
+.addbox{margin-top:25px;padding:17px;border:1px solid #63334d;border-radius:16px;background:#24101d}
+.addbox input{width:70%;padding:12px;border-radius:9px;background:#130811;border:1px solid #71405a;color:white}
+.addbox button{padding:12px;border:0;border-radius:9px;background:#a94d72;color:white}
+.modal{display:none;position:fixed;inset:0;background:#080309ed;z-index:10;align-items:center;justify-content:center;padding:20px}
+.modal-box{max-width:400px;width:100%;padding:23px;border:1px solid #a94d72;border-radius:18px;background:linear-gradient(145deg,#3b192d,#1a0b15)}
+.modal-box p{font-size:12px;line-height:1.8;color:#dfc4d1}
+.close{float:right;background:transparent;border:0;color:white;font-size:23px}
+footer{text-align:center;color:#896b7b;font-size:9px;padding:25px}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">AN UNFORGETTABLE EXPERIENCE</div>
- <h1>ÇARK-I ŞEHVET</h1>
- <div class="subtitle">İKİ KİŞİLİK • EĞLENCELİ • SINIRSIZ HAYAL GÜCÜ</div>
+<div class="logo">AN UNFORGETTABLE EXPERIENCE</div>
+<h1>ÇARK-I ŞEHVET</h1>
+<div class="sub">İKİ KİŞİLİK ÖZEL BİR DENEYİM</div>
 </header>
-
 <main>
- <div class="notice">18+ • YALNIZCA YETİŞKİNLER İÇİNDİR</div>
-
- <div class="category-title">GECENİN MODUNU SEÇ</div>
- <div class="categories">
-  <button class="cat active" data-cat="romantik">♡ Romantik</button>
-  <button class="cat" data-cat="tutkulu">✦ Tutkulu</button>
-  <button class="cat" data-cat="cesur">🔥 Cesur</button>
-  <button class="cat" data-cat="surpriz">❖ Sürpriz</button>
- </div>
-
- <div class="wheel-wrap">
-  <div class="pointer"></div>
-  <canvas id="wheel" width="700" height="700"></canvas>
-  <div class="center">AŞK</div>
- </div>
-
- <button class="spin" id="spin">ÇARKI ÇEVİR ✦</button>
-
- <div class="result" id="result">
-  <small>BU GECENİN SEÇİMİ</small>
-  <h2 id="resultName"></h2>
-  <p>Karar sizin. Önemli olan birlikte keyif almak. ♡</p>
- </div>
-
- <section class="panel">
-  <h3>Kendi dokunuşunu ekle</h3>
-  <p>Çarka kendi seçeneklerinizi ekleyin. Her iki tarafın da onayı ve rahatlığı önceliklidir.</p>
-  <div class="add-row">
-   <input id="customInput" maxlength="35" placeholder="Yeni seçenek yaz...">
-   <button id="addButton">EKLE +</button>
-  </div>
-  <div class="option-list" id="optionList"></div>
- </section>
+<div class="notice">18+ · KARŞILIKLI RIZA VE SINIRLARA SAYGI</div>
+<h2>Gecenin modunu seç</h2>
+<div class="categories" id="categories">
+<button class="cat active" data-cat="Romantik">♡ Romantik</button>
+<button class="cat" data-cat="Tutkulu">✦ Tutkulu</button>
+<button class="cat" data-cat="Cesur">🔥 Cesur</button>
+<button class="cat" data-cat="Sürpriz">❖ Sürpriz</button>
+</div>
+<div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheel"></div></div>
+<button class="spin" id="spin">ÇARKI ÇEVİR ✦</button>
+<div class="result" id="result">BU GECENİN SEÇİMİ<strong id="resultName"></strong><span id="resultDesc"></span></div>
+<h2>Pozisyon kataloğu</h2>
+<div class="filters" id="filters">
+<button class="filter active" data-filter="Tümü">Tümü</button>
+<button class="filter" data-filter="Romantik">Romantik</button>
+<button class="filter" data-filter="Tutkulu">Tutkulu</button>
+<button class="filter" data-filter="Cesur">Cesur</button>
+<button class="filter" data-filter="Sürpriz">Sürpriz</button>
+<button class="filter" data-filter="Favoriler">♥ Favoriler</button>
+</div>
+<div class="grid" id="grid"></div>
+<div class="addbox">
+<h2>Kendi seçeneğini ekle</h2>
+<input id="custom" maxlength="35" placeholder="Yeni seçenek...">
+<button id="add">EKLE +</button>
+</div>
 </main>
-
 <footer>ÇARK-I ŞEHVET · HER ŞEY KARŞILIKLI RIZA İLE</footer>
-
+<div class="modal" id="modal"><div class="modal-box">
+<button class="close" id="close">×</button>
+<div class="sub">ÇARK-I ŞEHVET · DETAY</div>
+<h2 id="modalTitle"></h2><p id="modalText"></p>
+<button class="spin" id="modalFavorite">♡ FAVORİLERE EKLE</button>
+</div></div>
 <script>
-const sets={
- romantik:["Göz Göze","Romantik Dans","Tatlı Bir Masaj","İltifat Zamanı","Birbirine Sarıl","Yavaş Bir Öpücük","Güzel Bir Anı","Aşk Dolu Sohbet"],
- tutkulu:["Uzun Bir Öpücük","Romantik Masaj","Mum Işığında Dans","Yakınlaşma Zamanı","Bir Sürpriz Hazırla","Fısıltıyla Konuş","Birbirini Şımart","Özel Bir An"],
- cesur:["Cesur Bir İtiraf","Rol Değişimi","Yeni Bir Fantezi Konuş","Gözleri Kapat","Sürpriz Bir Dokunuş","İsteklerini Anlat","Kuralları Birlikte Belirle","Hayal Gücünü Kullan"],
- surpriz:["Yazı Tura","Bir Dilek Tut","Sıradaki Şarkıyı Seç","Birbirine Soru Sor","Mini Bir Yarışma","Sürpriz Öpücük","Bir Anı Canlandır","Seçimi Partnerine Bırak"]
-};
-
-let category="romantik";
-let options=[...sets[category]];
-let angle=0;
-let spinning=false;
-const canvas=document.getElementById("wheel");
-const ctx=canvas.getContext("2d");
-const colors=["#702c4c","#421a35","#9a4566","#54203f","#833b5d","#35152c","#a65370","#4d1e39"];
-
-function drawWheel(){
- const n=options.length;
- const arc=Math.PI*2/n;
- ctx.clearRect(0,0,700,700);
- for(let i=0;i<n;i++){
-  const start=angle+i*arc-Math.PI/2;
-  const end=start+arc;
-  ctx.beginPath();ctx.moveTo(350,350);
-  ctx.arc(350,350,330,start,end);ctx.closePath();
-  ctx.fillStyle=colors[i%colors.length];ctx.fill();
-  ctx.strokeStyle="#e9c18a";ctx.lineWidth=3;ctx.stroke();
-  ctx.save();ctx.translate(350,350);ctx.rotate(start+arc/2);
-  ctx.textAlign="right";ctx.fillStyle="#fff4e9";
-  ctx.font="bold 22px Montserrat";
-  let label=options[i];
-  if(label.length>19)label=label.slice(0,18)+"…";
-  ctx.fillText(label,290,8);
-  ctx.restore();
- }
- ctx.beginPath();ctx.arc(350,350,330,0,Math.PI*2);
- ctx.strokeStyle="#e9c18a";ctx.lineWidth=9;ctx.stroke();
-}
-
-function updateList(){
- const list=document.getElementById("optionList");
- list.innerHTML="";
- options.forEach((item,i)=>{
-  const el=document.createElement("span");
-  el.className="option";
-  el.textContent=item;
-  const del=document.createElement("button");
-  del.textContent="×";
-  del.title="Seçeneği sil";
-  del.onclick=()=>{
-   if(options.length<=2){alert("Çarkta en az iki seçenek olmalı.");return;}
-   options.splice(i,1);drawWheel();updateList();
-  };
-  el.appendChild(del);list.appendChild(el);
+const data=[
+["Romantik","Yüz Yüze","Yakınlık ve göz teması üzerine kurulu romantik bir birliktelik."],
+["Romantik","Yan Yana","Sarılmayı ve sakin bir yakınlığı öne çıkaran rahat bir seçenek."],
+["Romantik","Kucaklaşma","Birbirine sarılarak geçirilen sıcak ve samimi bir an."],
+["Romantik","Yavaş Dans","Müzik eşliğinde yakınlaşarak romantik bir atmosfer oluşturun."],
+["Tutkulu","Karşılıklı Yakınlık","İki tarafın da rahat ettiği, iletişimin ön planda olduğu bir seçim."],
+["Tutkulu","Sarılmalı An","Teması ve duygusal bağı ön plana çıkaran bir seçenek."],
+["Tutkulu","Mum Işığı","Ortamı hazırlayın, acele etmeden birbirinize odaklanın."],
+["Tutkulu","Masaj Molası","Sırayla masaj yaparak rahatlayın ve yakınlaşın."],
+["Cesur","Gözler Kapalı","Birbirinize güvenerek duyularınıza odaklandığınız bir deneyim."],
+["Cesur","Rol Oyunu","Önceden konuşulmuş sınırlar içinde eğlenceli bir rol seçin."],
+["Cesur","İsteklerini Anlat","Birbirinizden ne istediğinizi açıkça paylaşın."],
+["Cesur","Yeni Bir Deneyim","İkinizin de istediği yeni bir fikri birlikte keşfedin."],
+["Sürpriz","Partnerin Seçimi","Bu turda seçimi partnerinize bırakın."],
+["Sürpriz","Bir Dilek Tut","Birbirinize küçük ve tatlı bir sürpriz hazırlayın."],
+["Sürpriz","Yazı Tura","Yazı veya tura ile gecenin küçük kararını belirleyin."],
+["Sürpriz","Soru Zamanı","Birbirinize daha önce sormadığınız bir soru sorun."]
+];
+let customItems=[];
+let favorites=JSON.parse(localStorage.getItem("carkFavs")||"[]");
+let activeFilter="Tümü",current=null,spinning=false;
+const all=()=>[...data,...customItems];
+function render(){
+ let items=all();
+ if(activeFilter==="Favoriler")items=items.filter(x=>favorites.includes(x[1]));
+ else if(activeFilter!=="Tümü")items=items.filter(x=>x[0]===activeFilter);
+ const grid=document.getElementById("grid");grid.innerHTML="";
+ items.forEach(item=>{
+  const card=document.createElement("div");card.className="card";
+  const art=document.createElement("div");art.className="art";
+  art.innerHTML='<div class="figure one"></div><div class="figure two"></div>';
+  const body=document.createElement("div");body.className="card-body";
+  const title=document.createElement("h3");title.textContent=item[1];
+  const desc=document.createElement("p");desc.textContent=item[2];
+  const actions=document.createElement("div");actions.className="card-actions";
+  const detail=document.createElement("button");detail.className="detail";detail.textContent="İNCELE";detail.onclick=()=>openDetail(item);
+  const heart=document.createElement("button");heart.className="heart";heart.textContent=favorites.includes(item[1])?"♥":"♡";heart.onclick=()=>toggleFavorite(item[1]);
+  actions.append(detail,heart);body.append(title,desc,actions);card.append(art,body);grid.append(card);
  });
 }
-
-document.querySelectorAll(".cat").forEach(btn=>{
- btn.addEventListener("click",()=>{
-  if(spinning)return;
-  document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
-  category=btn.dataset.cat;
-  options=[...sets[category]];
-  document.getElementById("result").style.display="none";
-  drawWheel();updateList();
- });
-});
-
-document.getElementById("addButton").onclick=()=>{
- const input=document.getElementById("customInput");
- const value=input.value.trim();
- if(!value)return;
- if(options.length>=16){alert("En fazla 16 seçenek ekleyebilirsin.");return;}
- options.push(value);input.value="";
- drawWheel();updateList();
+function toggleFavorite(name){
+ favorites=favorites.includes(name)?favorites.filter(x=>x!==name):[...favorites,name];
+ localStorage.setItem("carkFavs",JSON.stringify(favorites));render();
+}
+function openDetail(item){
+ current=item;document.getElementById("modalTitle").textContent=item[1];
+ document.getElementById("modalText").textContent=item[2]+" Her iki tarafın da isteği ve rahatlığı önemlidir.";
+ document.getElementById("modalFavorite").textContent=favorites.includes(item[1])?"♥ FAVORİLERDEN ÇIKAR":"♡ FAVORİLERE EKLE";
+ document.getElementById("modal").style.display="flex";
+}
+document.getElementById("close").onclick=()=>document.getElementById("modal").style.display="none";
+document.getElementById("modalFavorite").onclick=()=>{if(current)toggleFavorite(current[1]);document.getElementById("modalFavorite").textContent=favorites.includes(current[1])?"♥ FAVORİLERDEN ÇIKAR":"♡ FAVORİLERE EKLE"};
+document.getElementById("filters").onclick=e=>{
+ const b=e.target.closest("button");if(!b)return;
+ activeFilter=b.dataset.filter;
+ document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render();
 };
-document.getElementById("customInput").addEventListener("keydown",e=>{
- if(e.key==="Enter")document.getElementById("addButton").click();
-});
-
+document.getElementById("categories").onclick=e=>{
+ const b=e.target.closest("button");if(!b||spinning)return;
+ document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x===b));
+ activeFilter=b.dataset.cat;
+ document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter===activeFilter));render();
+};
+document.getElementById("add").onclick=()=>{
+ const input=document.getElementById("custom"),name=input.value.trim();if(!name)return;
+ if(all().some(x=>x[1].toLowerCase()===name.toLowerCase())){alert("Bu seçenek zaten var.");return}
+ customItems.push(["Sürpriz",name,"Kendi eklediğiniz özel seçenek. Birlikte karar verin."]);
+ input.value="";activeFilter="Tümü";
+ document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="Tümü"));render();
+};
 document.getElementById("spin").onclick=()=>{
- if(spinning||options.length<2)return;
- spinning=true;
- const button=document.getElementById("spin");
- button.disabled=true;
- document.getElementById("result").style.display="none";
- const duration=4800;
- const start=performance.now();
- const initial=angle;
- const extra=Math.PI*2*(6+Math.random()*5)+Math.random()*Math.PI*2;
- function animate(now){
-  const t=Math.min((now-start)/duration,1);
-  const ease=1-Math.pow(1-t,4);
-  angle=initial+extra*ease;
-  drawWheel();
-  if(t<1){requestAnimationFrame(animate);}
-  else{
-   const arc=Math.PI*2/options.length;
-   const pointerAngle=((Math.PI*2-(angle%(Math.PI*2)))%(Math.PI*2));
-   const index=Math.floor(pointerAngle/arc)%options.length;
-   document.getElementById("resultName").textContent=options[index];
-   document.getElementById("result").style.display="block";
-   spinning=false;button.disabled=false;
-   if(navigator.vibrate)navigator.vibrate([100,50,100]);
-  }
- }
- requestAnimationFrame(animate);
+ if(spinning)return;
+ spinning=true;const btn=document.getElementById("spin");btn.disabled=true;
+ const wheel=document.getElementById("wheel"),items=all();
+ const selected=items[Math.floor(Math.random()*items.length)];
+ wheel.style.transform=`rotate(${1800+Math.random()*1800}deg)`;
+ setTimeout(()=>{
+ document.getElementById("resultName").textContent=selected[1];
+ document.getElementById("resultDesc").textContent=selected[2];
+ document.getElementById("result").style.display="block";
+ spinning=false;btn.disabled=false;
+ wheel.style.transition="none";wheel.style.transform="rotate(0deg)";
+ setTimeout(()=>wheel.style.transition="transform 4s cubic-bezier(.12,.72,.12,1)",50);
+ },4100);
 };
-
-drawWheel();updateList();
+render();
 </script>
 </body>
 </html>
